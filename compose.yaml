@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:latest
+    container_name: material_resources
+    restart: always
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: material_resources_db
+    ports:
+      - "5430:5432"  # Внешний порт 5430, внутренний 5432
+    volumes:
+      - material_resources_pg_data:/var/lib/postgresql/data
+
+volumes:
+  material_resources_pg_data:
