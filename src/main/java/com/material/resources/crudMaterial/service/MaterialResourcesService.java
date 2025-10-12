@@ -16,6 +16,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -77,36 +78,46 @@ public class MaterialResourcesService {
     }
 
     public ResponseEntity<String> updateMaterialResources(MaterialResourcesDto materialResourcesDto) {
-        if (AuthService.getCurrentLogin() == null) {
-            throw new AccessDeniedException();
+
+        if (requestForMaterialResourcesService.existsRequestByMaterialResourcesId(materialResourcesDto.getId())){
+            throw new IncorrectVariableException("Не возможно изменить материал так как на него уже отправлен запрос на получение");
         }
 
         checkMaterialResourcesDto(materialResourcesDto);
 
-        if (materialResourcesDto.getId() == null) {
+        MaterialResourcesEntity materialResourcesEntity = MaterialResourcesMapper.INSTANCE.toEntity(materialResourcesDto);
+
+        materialResourcesRepository.save(materialResourcesEntity);
+        return ResponseEntity.ok("Материал успешно изменен");
+    }
+
+    public ResponseEntity<String> updateQuantityMaterialResources(BigDecimal quantity, Long id) {
+        if (AuthService.getCurrentLogin() == null) {
+            throw new AccessDeniedException();
+        }
+
+        if (id == null) {
             throw new IncorrectVariableException("Продукт не выбран");
         }
 
-        MaterialResourcesEntity materialResourcesFromDB = materialResourcesRepository.findMaterialResourceById(materialResourcesDto.getId());
+        MaterialResourcesEntity materialResourcesFromDB = materialResourcesRepository.findMaterialResourceById(id);
 
         if (materialResourcesFromDB == null) {
             throw new EntityNotFoundException("Продукт не найден", MaterialResourcesEntity.class);
         }
 
-        BigDecimal resultQuantity = materialResourcesFromDB.getQuantity().subtract(materialResourcesDto.getQuantity());
-
-        if (resultQuantity.compareTo(BigDecimal.TEN) <= 0
-                && !requestForMaterialResourcesService.getCanFindRequest(materialResourcesFromDB.getId())){
-            materialResourcesDto.setQuantity(resultQuantity);
-            RequestForMaterialResourcesDto request = MaterialResourcesMapper.INSTANCE.toDto(materialResourcesDto);
-            materialResourcesFromDB.setQuantity(resultQuantity);
+        if (quantity.compareTo(BigDecimal.TEN) <= 0
+                && !requestForMaterialResourcesService.existsRequestByMaterialResourcesId(materialResourcesFromDB.getId())){
+            materialResourcesFromDB.setQuantity(quantity);
+            MaterialResourcesDto materialResourcesFromDBDto = MaterialResourcesMapper.INSTANCE.fromEntity(materialResourcesFromDB);
+            RequestForMaterialResourcesDto request = MaterialResourcesMapper.INSTANCE.toDto(materialResourcesFromDBDto);
             materialResourcesRepository.save(materialResourcesFromDB);
             return requestForMaterialResourcesService.createRequest(request);
-        } else if (resultQuantity.compareTo(BigDecimal.ZERO) < 0){
-            throw new IncorrectVariableException("Оставшееся количество материалов на складе = " + materialResourcesFromDB.getQuantity());
+        } else if (quantity.compareTo(BigDecimal.ZERO) < 0){
+            throw new IncorrectVariableException("Нет достаточного количества");
         }
 
-        materialResourcesFromDB.setQuantity(resultQuantity);
+        materialResourcesFromDB.setQuantity(quantity);
         materialResourcesRepository.save(materialResourcesFromDB);
         return ResponseEntity.ok("Материал успешно изменен");
     }
@@ -115,6 +126,11 @@ public class MaterialResourcesService {
         if (AuthService.getCurrentLogin() == null) {
             throw new AccessDeniedException();
         }
+
+        if (requestForMaterialResourcesService.existsRequestByMaterialResourcesId(id)) {
+            throw new IncorrectVariableException("Не возможно удалить материал так как на него уже отправлен запрос на получение");
+        }
+        
         materialResourcesRepository.deleteById(id);
         return ResponseEntity.ok("Материал успешно удален");
     }

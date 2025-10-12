@@ -14,20 +14,19 @@ import java.math.BigDecimal;
 
 @Service
 public class RequestForMaterialResourcesService {
-    private final BigDecimal requestQuantity = BigDecimal.valueOf(100);
+    private final BigDecimal requestQuantity = BigDecimal.valueOf(1000);
 
     private final RequestForMaterialResourcesRepository forMaterialResourcesRepository;
     public RequestForMaterialResourcesService(RequestForMaterialResourcesRepository forMaterialResourcesRepository) {
         this.forMaterialResourcesRepository = forMaterialResourcesRepository;
     }
 
-    public boolean getCanFindRequest(Long materialResourcesId) {
+    public boolean existsRequestByMaterialResourcesId(Long materialResourcesId) {
         if (materialResourcesId == null) {
             throw new EntityNotFoundException("Продукт не найден", MaterialResourcesEntity.class);
         }
-        return forMaterialResourcesRepository.existsByMaterialResourcesId(materialResourcesId);
+        return forMaterialResourcesRepository.existsRequestByMaterialResourcesId(materialResourcesId);
     }
-
 
     public ResponseEntity<String> createRequest(RequestForMaterialResourcesDto dto) {
         RequestForMaterialResourcesEntity materialResourcesEntity = MaterialResourcesMapper.INSTANCE.toEntity(dto);
