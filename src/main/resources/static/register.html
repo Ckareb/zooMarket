@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<div class="container">
+    <h1>Регистрация</h1>
+
+    <form id="registrationForm">
+        <input type="text" id="regLogin" placeholder="Логин" required>
+        <input type="password" id="regPassword" placeholder="Пароль" required>
+        <input type="email" id="regEmail" placeholder="Почта" required>
+        <input type="text" id="regPhone" placeholder="Телефон">
+        <input type="text" id="regNotes" placeholder="Примечание">
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+
+    <div class="switch-page">
+        Уже есть аккаунт? <a href="/login.html">Войти</a>
+    </div>
+
+    <div id="response" class="response"></div>
+</div>
+
+<script src="./js/auth.js" defer></script>
+</body>
+</html>

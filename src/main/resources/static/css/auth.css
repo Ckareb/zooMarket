@@ -1,0 +1,181 @@
+/* === Общий стиль страницы === */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #5b86e5, #36d1dc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+/* === Контейнер формы === */
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
+    width: 90%;
+    max-width: 420px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-3px);
+}
+
+/* === Заголовок === */
+h1 {
+    margin-bottom: 25px;
+    font-size: 26px;
+    color: #2c3e50;
+}
+
+/* === Форма === */
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* === Поля ввода === */
+input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background-color: #f5f7fa;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+input:focus {
+    border-color: #5b86e5;
+    background-color: #fff;
+    box-shadow: 0 0 8px rgba(91, 134, 229, 0.3);
+}
+
+/* === Кнопка === */
+button {
+    width: 100%;
+    background: linear-gradient(90deg, #5b86e5, #36d1dc);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(91, 134, 229, 0.3);
+}
+
+button:hover {
+    background: linear-gradient(90deg, #4a70c0, #2cb1b9);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(91, 134, 229, 0.4);
+}
+
+/* === Переключение между страницами === */
+.switch-page {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #333;
+}
+
+.switch-page a {
+    color: #5b86e5;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.switch-page a:hover {
+    color: #2f5fc9;
+}
+
+/* === Ответ сервера === */
+.response {
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* === Таблицы и материалы (если на других страницах) === */
+.table-container {
+    margin-top: 20px;
+    border-collapse: collapse;
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background-color: #f7f7f7;
+    color: #333;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+tr:hover {
+    background-color: #e0f0ff;
+}
+
+/* === Верхняя панель для страниц с таблицами === */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.top-bar .left-buttons button,
+.top-bar .right-buttons button {
+    margin-right: 10px;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+/* === Адаптивность === */
+@media screen and (max-width: 768px) {
+    .container {
+        width: 90%;
+        padding: 30px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .top-bar .left-buttons,
+    .top-bar .right-buttons {
+        margin-bottom: 10px;
+    }
+}

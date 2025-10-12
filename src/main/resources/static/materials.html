@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Материальные ресурсы</title>
+  <link rel="stylesheet" href="/css/material.css">
+</head>
+<body>
+<div class="container">
+  <h1>Материальные ресурсы</h1>
+
+  <div class="top-bar">
+    <div class="left-buttons">
+      <button id="goLogin">Вход</button>
+      <button id="goRegister">Регистрация</button>
+    </div>
+    <div class="right-buttons">
+      <button id="createResource">Создать</button>
+      <button id="editSelected">Изменить</button>
+      <button id="deleteSelected">Удалить</button>
+      <button id="updateQuantity">Изменить количество</button>
+    </div>
+  </div>
+
+  <div id="resourcesTable" class="table-container"></div>
+  <div id="response" class="response"></div>
+</div>
+
+<script src="/js/auth-check.js" defer></script>
+<script src="/js/materials.js" defer></script>
+</body>
+</html>

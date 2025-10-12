@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Создать / Изменить ресурс</title>
+  <link rel="stylesheet" href="/css/material-edit.css">
+</head>
+<body>
+<div class="container">
+  <h1 id="formTitle">Создать ресурс</h1>
+
+  <form id="resourceForm">
+    <input type="hidden" id="resourceId">
+    <input type="text" id="code" placeholder="Код ресурса" required>
+    <input type="text" id="name" placeholder="Название ресурса" required>
+    <input type="text" id="notes" placeholder="Описание">
+    <input type="number" id="price" placeholder="Цена" step="0.01">
+    <input type="number" id="quantity" placeholder="Количество" step="1">
+    <button type="submit">Сохранить</button>
+  </form>
+
+  <div class="switch-page">
+    <button id="backButton">Назад к ресурсам</button>
+  </div>
+
+  <div id="response" class="response"></div>
+</div>
+
+<script src="/js/material-edit.js" defer></script>
+<script src="/js/auth-check.js" defer></script>
+</body>
+</html>
