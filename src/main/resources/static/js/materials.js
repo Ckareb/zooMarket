@@ -148,6 +148,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const newQuantity = prompt("Введите новое количество для выбранных ресурсов:");
         if (newQuantity === null || isNaN(newQuantity)) return;
 
+        let finalMessage = "";  // будем собирать ответы эндпоинта
+
         for (let id of ids) {
             try {
                 const res = await fetchWithAuth(`/material/resources/update-quantity/${id}`, {
@@ -155,17 +157,23 @@ document.addEventListener("DOMContentLoaded", () => {
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(Number(newQuantity))
                 });
+
                 if (!res) continue;
+
+                const message = await res.text();  // <-- читаем ответ сервера
+                finalMessage += `${message}\n`;
+
             } catch {
-                responseDiv.textContent = `Ошибка изменения количества ресурса с ID ${id}`;
-                responseDiv.style.color = "red";
+                finalMessage += `ошибка изменения количества\n`;
             }
         }
 
-        responseDiv.textContent = "Количество обновлено";
+        responseDiv.textContent = finalMessage.trim();
         responseDiv.style.color = "green";
+
         loadResources();
     });
+
 
     // --- Первичная загрузка ---
     loadResources();

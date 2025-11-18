@@ -113,8 +113,10 @@ public class MaterialResourcesService {
             RequestForMaterialResourcesDto request = MaterialResourcesMapper.INSTANCE.toDto(materialResourcesFromDBDto);
             materialResourcesRepository.save(materialResourcesFromDB);
             return requestForMaterialResourcesService.createRequest(request);
-        } else if (quantity.compareTo(BigDecimal.ZERO) < 0){
-            throw new IncorrectVariableException("Нет достаточного количества");
+        }
+
+        if (quantity.compareTo(BigDecimal.ZERO) < 0){
+            throw new IncorrectVariableException("Количество не может быть меньше нуля");
         }
 
         materialResourcesFromDB.setQuantity(quantity);
